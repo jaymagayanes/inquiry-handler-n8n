@@ -66,18 +66,12 @@ flowchart TD
 
 ## How to Run
 
-1. **Install and start n8n locally**
-   - Install **Node.js 20.19 through 24.x** (required by n8n's npm package, which installs n8n 2.x; for n8n 3.x+, use Docker instead, which bundles Node.js):
-     ```bash
-     node -v
-     npm install -g n8n
-     n8n start
-     ```
-   - Or run n8n 3.x locally with Docker:
+1. **Start n8n (n8n Cloud or Docker)**
+   - n8n 3 is not published on npm. Use **n8n Cloud**, or run a **Docker-based install** locally:
      ```bash
      docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n
      ```
-   - Open `http://localhost:5678` in your browser and create your local owner account.
+   - If running with Docker, open `http://localhost:5678` and create your owner account.
 
 2. **Create the Google Sheet**
    - Create a spreadsheet in Google Sheets and rename the first tab to `Inquiries`.
