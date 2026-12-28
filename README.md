@@ -11,10 +11,15 @@ Sorts mixed sales, support, and billing messages from one contact form into a sp
 **Duplicates are blocked**
 <img width="1356" height="661" alt="image" src="https://github.com/user-attachments/assets/2cc0edbd-db2b-4351-94cb-420b27a75217" />
 
+**Bad input is rejected**
+<img width="1282" height="677" alt="image" src="https://github.com/user-attachments/assets/c8b7c7d4-8663-4962-a99f-cd372e98a956" />
+
+
 
 **2. AI sorts it and saves it to Google Sheets**
 
-<img width="1356" height="239" alt="Sheet row sorted as Sales, Normal, New" src="https://github.com/user-attachments/assets/451e2fcf-fdda-4412-a5ef-09ed3e5e1cab" />
+<img width="1392" height="333" alt="image" src="https://github.com/user-attachments/assets/7c5e00e3-490b-4580-819d-526402552998" />
+
 
 **3. The team gets an email alert**
 
