@@ -7,6 +7,7 @@ Sorts mixed sales, support, and billing messages from one contact form into a sp
 **1. A customer sends a message**
 
 <img width="1604" height="657" alt="Inquiry form showing Message received" src="https://github.com/user-attachments/assets/086a4123-a117-4ee5-ae8b-2a5404201e83" />
+
 **Duplicates are blocked**
 <img width="1356" height="661" alt="image" src="https://github.com/user-attachments/assets/2cc0edbd-db2b-4351-94cb-420b27a75217" />
 
