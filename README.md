@@ -5,9 +5,14 @@ Sorts mixed sales, support, and billing messages from one contact form into a sp
 ## Demo
 
 <img width="1604" height="657" alt="image" src="https://github.com/user-attachments/assets/086a4123-a117-4ee5-ae8b-2a5404201e83" />
+
 <img width="1356" height="239" alt="image" src="https://github.com/user-attachments/assets/451e2fcf-fdda-4412-a5ef-09ed3e5e1cab" />
-<img width="958" height="372" alt="image" src="https://github.com/user-attachments/assets/384b765d-3c0b-4fc2-8f2f-1a650adc7b6e" />
+
+<img width="487" height="263" alt="image" src="https://github.com/user-attachments/assets/e02a5209-afb7-4e95-bb18-ee69cf78d97d" />
+
+
 <img width="1855" height="697" alt="image" src="https://github.com/user-attachments/assets/bd7f3c5a-427e-4f88-bf38-89a97f3602d3" />
+
 <img width="838" height="222" alt="image" src="https://github.com/user-attachments/assets/5fdf042a-aeec-4ae6-8a18-2225dffd5d8a" />
 
 
