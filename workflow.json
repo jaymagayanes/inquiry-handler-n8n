@@ -434,7 +434,7 @@
     {
       "parameters": {
         "sendTo": "REPLACE_WITH_ALERT_EMAIL@example.com",
-        "subject": "={{ '[' + $('Parse AI & Prepare Row').first().json.category + ' | ' + $('Parse AI & Prepare Row').first().json.urgency + '] ' + $('Parse AI & Prepare Row').first().json.rawSummary }}",
+        "subject": "={{ $('Parse AI & Prepare Row').first().json.aiFallback ? '[Needs review] ' + $('Parse AI & Prepare Row').first().json.rawSummary : '[' + $('Parse AI & Prepare Row').first().json.category + ' | ' + $('Parse AI & Prepare Row').first().json.urgency + '] ' + $('Parse AI & Prepare Row').first().json.rawSummary }}",
         "emailType": "text",
         "message": "={{ 'New customer inquiry received.\\n\\nID: ' + $('Parse AI & Prepare Row').first().json.id + '\\nTime: ' + $('Parse AI & Prepare Row').first().json.time + '\\nCategory: ' + $('Parse AI & Prepare Row').first().json.category + '\\nUrgency: ' + $('Parse AI & Prepare Row').first().json.urgency + '\\nStatus: ' + $('Parse AI & Prepare Row').first().json.status + '\\nSummary: ' + $('Parse AI & Prepare Row').first().json.rawSummary + '\\n\\nFrom: ' + $('Parse AI & Prepare Row').first().json.rawName + ' <' + $('Parse AI & Prepare Row').first().json.rawEmail + '>\\nMessage:\\n' + $('Parse AI & Prepare Row').first().json.rawMessage }}",
         "options": {
@@ -530,7 +530,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({ status: 'success', id: $('Parse AI & Prepare Row').first().json.id, category: $('Parse AI & Prepare Row').first().json.category, urgency: $('Parse AI & Prepare Row').first().json.urgency, summary: $('Parse AI & Prepare Row').first().json.rawSummary, inquiryStatus: $json.labelIds ? $('Parse AI & Prepare Row').first().json.status : 'Alert failed' }) }}",
+        "responseBody": "={{ JSON.stringify({ status: 'success', id: $('Parse AI & Prepare Row').first().json.id }) }}",
         "options": {
           "responseCode": 200
         }
