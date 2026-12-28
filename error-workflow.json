@@ -1,0 +1,85 @@
+{
+  "name": "Customer Inquiry Error Notifier (Demo)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "33333333-3333-4333-8333-333333333301",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const event = $input.first().json || {};\n\nconst workflowName = event.workflow?.name || 'Customer Inquiry Handler';\nconst executionId = event.execution?.id || 'N/A';\n\nconst rawMessage =\n  event.execution?.error?.message ||\n  event.trigger?.error?.message ||\n  'Unknown workflow error';\n\nlet nodeName =\n  event.execution?.lastNodeExecuted ||\n  event.execution?.error?.node?.name ||\n  event.trigger?.error?.node?.name ||\n  'Unknown node';\nlet cleanMessage = String(rawMessage);\n\nconst failedNodeMatch = cleanMessage.match(/^\\[FAILED_NODE:([^\\]]+)\\]\\s*(.*)$/s);\nif (failedNodeMatch) {\n  nodeName = failedNodeMatch[1].trim() || nodeName;\n  cleanMessage = failedNodeMatch[2].trim() || 'Storage operation failed';\n}\n\nconst redactSecrets = (text) =>\n  String(text)\n    .replace(/AIza[0-9A-Za-z\\-_]{20,}/g, '[REDACTED_API_KEY]')\n    .replace(/ya29\\.[0-9A-Za-z\\-_]+/g, '[REDACTED_OAUTH_TOKEN]')\n    .replace(/Bearer\\s+[A-Za-z0-9\\-._~+/]+=*/gi, 'Bearer [REDACTED_TOKEN]')\n    .replace(/(x-goog-api-key|authorization|api[_-]?key|token|secret|password)\\s*[:=]\\s*\\S+/gi, '$1=[REDACTED]')\n    .replace(/[?&](key|access_token|token)=[^&\\s]+/gi, '?$1=[REDACTED]')\n    .replace(/[\\r\\n]+/g, ' ')\n    .trim()\n    .slice(0, 500);\n\nreturn [\n  {\n    json: {\n      workflowName,\n      executionId,\n      nodeName,\n      time: new Date().toISOString(),\n      errorMessage: redactSecrets(cleanMessage)\n    }\n  }\n];"
+      },
+      "id": "33333333-3333-4333-8333-333333333302",
+      "name": "Format Error Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "REPLACE_WITH_ALERT_EMAIL@example.com",
+        "subject": "={{ '[n8n Error] ' + $json.workflowName + ' failed at ' + $json.nodeName }}",
+        "emailType": "text",
+        "message": "={{ 'A workflow execution failed.\\n\\nWorkflow: ' + $json.workflowName + '\\nNode: ' + $json.nodeName + '\\nTime: ' + $json.time + '\\nExecution ID: ' + $json.executionId + '\\nError: ' + $json.errorMessage }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "33333333-3333-4333-8333-333333333303",
+      "name": "Send Error Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        520,
+        0
+      ],
+      "webhookId": "c3d4e5f6-3333-4444-8555-666677778888",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_GMAIL_CREDENTIAL_ID",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Format Error Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Error Report": {
+      "main": [
+        [
+          {
+            "node": "Send Error Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "tags": []
+}
