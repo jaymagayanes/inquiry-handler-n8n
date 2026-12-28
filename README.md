@@ -4,19 +4,25 @@ Sorts mixed sales, support, and billing messages from one contact form into a sp
 
 ## Demo
 
-<img width="1604" height="657" alt="image" src="https://github.com/user-attachments/assets/086a4123-a117-4ee5-ae8b-2a5404201e83" />
+**1. A customer sends a message**
 
-<img width="1356" height="239" alt="image" src="https://github.com/user-attachments/assets/451e2fcf-fdda-4412-a5ef-09ed3e5e1cab" />
+<img width="1604" height="657" alt="Inquiry form showing Message received" src="https://github.com/user-attachments/assets/086a4123-a117-4ee5-ae8b-2a5404201e83" />
 
-<img width="487" height="263" alt="image" src="https://github.com/user-attachments/assets/e02a5209-afb7-4e95-bb18-ee69cf78d97d" />
+**2. AI sorts it and saves it to Google Sheets**
 
+<img width="1356" height="239" alt="Sheet row sorted as Sales, Normal, New" src="https://github.com/user-attachments/assets/451e2fcf-fdda-4412-a5ef-09ed3e5e1cab" />
 
-<img width="1855" height="697" alt="image" src="https://github.com/user-attachments/assets/bd7f3c5a-427e-4f88-bf38-89a97f3602d3" />
+**3. The team gets an email alert**
 
-<img width="838" height="222" alt="image" src="https://github.com/user-attachments/assets/5fdf042a-aeec-4ae6-8a18-2225dffd5d8a" />
+<img width="487" height="263" alt="Email alert with category, urgency and summary" src="https://github.com/user-attachments/assets/e02a5209-afb7-4e95-bb18-ee69cf78d97d" />
 
+**4. The full workflow in n8n**
 
+<img width="1855" height="697" alt="Main n8n workflow" src="https://github.com/user-attachments/assets/bd7f3c5a-427e-4f88-bf38-89a97f3602d3" />
 
+**5. A separate workflow reports errors**
+
+<img width="838" height="222" alt="n8n error workflow" src="https://github.com/user-attachments/assets/5fdf042a-aeec-4ae6-8a18-2225dffd5d8a" />
 
 
 ## High-Level Flow
